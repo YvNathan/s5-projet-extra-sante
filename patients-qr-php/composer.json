@@ -1,0 +1,11 @@
+{
+    "name": "itu/patient-qr-php",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-gd": "*",
+        "ext-json": "*",
+        "chillerlan/php-qrcode": "^5.0"
+    }
+}
