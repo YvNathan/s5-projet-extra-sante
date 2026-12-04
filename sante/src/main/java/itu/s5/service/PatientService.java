@@ -9,10 +9,12 @@ import itu.s5.repository.PatientRepository;
 
 @Service
 public class PatientService {
+    private final QrCodeEventPublisher qrCodeEventPublisher;
     private final PatientRepository patientRepository;
 
-    public PatientService(PatientRepository patientRepository) {
+    public PatientService(PatientRepository patientRepository, QrCodeEventPublisher qrCodeEventPublisher) {
         this.patientRepository = patientRepository;
+        this.qrCodeEventPublisher = qrCodeEventPublisher;
     }
 
     public List<Patient> findAll() throws Exception {
@@ -26,7 +28,11 @@ public class PatientService {
     public Patient create(Patient patient) throws Exception {
         validate(patient);
         patient.setId(null);
-        return patientRepository.save(patient);
+        Patient saved = patientRepository.save(patient);
+        if (saved.getId() != null) {
+            qrCodeEventPublisher.publishPatientCreated(saved.getId());
+        }
+        return saved;
     }
 
     public Patient update(Integer id, Patient patient) throws Exception {
@@ -41,6 +47,7 @@ public class PatientService {
 
     public void delete(Integer id) throws Exception {
         patientRepository.deleteById(id);
+        qrCodeEventPublisher.publishPatientDeleted(id);
     }
 
     private void validate(Patient patient) {
