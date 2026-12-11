@@ -21,6 +21,8 @@
     <title>Liste des patients</title>
 </head>
 <body>
+    <%@ include file="/WEB-INF/views/_menu.jspf" %>
+
     <h1>Patients (<%= patients == null ? 0 : patients.size() %>)</h1>
 
     <p><a href="<%= ctx %>/patients/new">+ Nouveau patient</a></p>
@@ -52,6 +54,8 @@
                 <td><%= esc(p.getTelephone()) %></td>
                 <td><%= esc(p.getGroupeSanguin()) %></td>
                 <td>
+                    <a href="<%= ctx %>/consultations/new?patient=<%= p.getId() %>">Consulter</a>
+                    <a href="<%= ctx %>/patients/<%= p.getId() %>/consultations">Historique</a>
                     <a href="<%= ctx %>/patients/<%= p.getId() %>/edit">Modifier</a>
                     <form method="post" action="<%= ctx %>/patients/<%= p.getId() %>/delete" style="display:inline;"
                           onsubmit="return confirm('Supprimer ce patient ?');">

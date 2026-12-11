@@ -1,0 +1,10 @@
+<%@ page pageEncoding="UTF-8" %>
+
+<nav style="margin-bottom: 1em;">
+    <a href="<%= ctx %>/patients">Patients</a> |
+    <a href="<%= ctx %>/consultations">Consultations</a> |
+    <a href="<%= ctx %>/medecins">Médecins</a> |
+    <a href="<%= ctx %>/etablissements">Établissements</a> |
+    <a href="<%= ctx %>/specialites">Spécialités</a> |
+    <a href="<%= ctx %>/medicaments">Médicaments</a>
+</nav>
