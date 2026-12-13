@@ -5,6 +5,7 @@ declare(strict_types=1);
 use chillerlan\QRCode\Common\EccLevel;
 use chillerlan\QRCode\Common\Version;
 use chillerlan\QRCode\Output\QRGdImageJPEG;
+use chillerlan\QRCode\Output\QROutputInterface;
 use chillerlan\QRCode\QRCode;
 use chillerlan\QRCode\QROptions;
 
@@ -32,6 +33,7 @@ function createQrOptions(array $cfg): QROptions
     return new QROptions([
         'version'         => Version::AUTO,
         'eccLevel'        => EccLevel::M,
+        'outputType'      => QROutputInterface::GDIMAGE_JPG,
         'outputInterface' => QRGdImageJPEG::class,
         'outputBase64'    => false,
         'scale'           => (int) ($cfg['qrcode']['scale'] ?? 10),
