@@ -54,6 +54,7 @@
                 <td><%= esc(p.getTelephone()) %></td>
                 <td><%= esc(p.getGroupeSanguin()) %></td>
                 <td>
+                    <a href="<%= ctx %>/patients/<%= p.getId() %>">Détails</a>
                     <a href="<%= ctx %>/consultations/new?patient=<%= p.getId() %>">Consulter</a>
                     <a href="<%= ctx %>/patients/<%= p.getId() %>/consultations">Historique</a>
                     <a href="<%= ctx %>/patients/<%= p.getId() %>/edit">Modifier</a>
