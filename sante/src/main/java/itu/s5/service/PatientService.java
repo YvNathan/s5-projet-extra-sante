@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import itu.myframework.config.AppProperties;
+
 import itu.s5.model.Patient;
 import itu.s5.repository.PatientRepository;
 
@@ -48,6 +50,11 @@ public class PatientService {
     public void delete(Integer id) throws Exception {
         patientRepository.deleteById(id);
         qrCodeEventPublisher.publishPatientDeleted(id);
+    }
+
+    public String getQrCodeUrl(int id) {
+        String modele = AppProperties.get("cdn.qrcode.url", "http://localhost:78/patients/{id}/qrcode/{id}-qrcode.jpg");
+        return modele.replace("{id}", String.valueOf(id));
     }
 
     private void validate(Patient patient) {

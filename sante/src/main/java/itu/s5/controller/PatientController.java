@@ -50,6 +50,19 @@ public class PatientController {
         }
     }
 
+    @URL("/{id}")
+    public ModelAndView detail(@PathVariable("id") Integer id, ApplicationContext ctx) throws Exception {
+        PatientService service = ctx.getBean(PatientService.class);
+        Patient patient = service.findById(id);
+        if (patient == null) {
+            return new ModelAndView("redirect:/patients");
+        }
+        ModelAndView mv = new ModelAndView("patients/detail");
+        mv.addData("patient", patient);
+        mv.addData("qrCodeUrl", service.getQrCodeUrl(id));
+        return mv;
+    }
+
     @URL("/{id}/edit")
     public ModelAndView editForm(@PathVariable("id") Integer id, ApplicationContext ctx) throws Exception {
         PatientService service = ctx.getBean(PatientService.class);
