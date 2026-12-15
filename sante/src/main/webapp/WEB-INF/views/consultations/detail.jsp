@@ -74,7 +74,7 @@
             <% for (LigneOrdonnance l : o.getLignes()) {
                 Medicament m = l.getMedicament(); %>
                 <tr>
-                    <td><%= esc(m.getNom()) %> <%= esc(m.getDosage()) %> <%= m.getForme() == null ? "" : "(" + esc(m.getForme()) + ")" %></td>
+                    <td><%= esc(m.getNom()) %> <%= esc(m.getDosage()) %> <%= m.getForme() == null ? "" : "(" + esc(m.getForme().getNom()) + ")" %></td>
                     <td><%= esc(l.getPosologie()) %></td>
                     <td><%= l.getDureeJours() == null ? "" : l.getDureeJours() + " j" %></td>
                     <td><%= l.getQuantite() == null ? "" : l.getQuantite() %></td>

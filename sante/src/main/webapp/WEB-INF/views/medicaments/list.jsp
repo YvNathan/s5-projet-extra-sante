@@ -13,6 +13,7 @@
 <%
     String ctx = request.getContextPath();
     List<Medicament> medicaments = (List<Medicament>) request.getAttribute("medicaments");
+    List<FormeMedicament> formes = (List<FormeMedicament>) request.getAttribute("forme_medicaments");
     Medicament nouveau = (Medicament) request.getAttribute("nouveau");
     String error = (String) request.getAttribute("error");
 %>
@@ -30,7 +31,13 @@
     <form method="post" action="<%= ctx %>/medicaments">
         <% if (error != null) { %><p style="color: red;"><%= esc(error) %></p><% } %>
         <input type="text" name="nom" placeholder="Nom *" value="<%= esc(nouveau.getNom()) %>" required>
-        <input type="text" name="forme" placeholder="Forme (comprimé, sirop...)" value="<%= esc(nouveau.getForme()) %>">
+        <select name="forme.id">
+            <option value="">-- Forme --</option>
+            <% Integer idFormeChoisie = nouveau.getForme() == null ? null : nouveau.getForme().getId();
+            for (FormeMedicament f : formes) { %>
+                <option value="<%= f.getId() %>" <%= f.getId().equals(idFormeChoisie) ? "selected" : "" %>><%= esc(f.getNom()) %></option>
+            <% } %>
+        </select>
         <input type="text" name="dosage" placeholder="Dosage (500 mg...)" value="<%= esc(nouveau.getDosage()) %>">
         <button type="submit">Ajouter</button>
     </form>
@@ -41,7 +48,7 @@
         <% if (medicaments.isEmpty()) { %>
             <tr><td colspan="3">Aucun médicament.</td></tr>
         <% } for (Medicament m : medicaments) { %>
-            <tr><td><%= esc(m.getNom()) %></td><td><%= esc(m.getForme()) %></td><td><%= esc(m.getDosage()) %></td></tr>
+            <tr><td><%= esc(m.getNom()) %></td><td><%= esc(m.getForme() == null ? null : m.getForme().getNom()) %></td><td><%= esc(m.getDosage()) %></td></tr>
         <% } %>
         </tbody>
     </table>

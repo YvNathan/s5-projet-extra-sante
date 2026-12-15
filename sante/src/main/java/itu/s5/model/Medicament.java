@@ -1,12 +1,15 @@
 package itu.s5.model;
 
+import itu.util.JoinColumn;
 import itu.util.TableName;
 
 @TableName("medicament")
 public class Medicament {
     private Integer id;
     private String nom;
-    private String forme;
+
+    @JoinColumn("id_forme")
+    private FormeMedicament forme;
     private String dosage;
 
     public Medicament() {
@@ -28,19 +31,19 @@ public class Medicament {
         this.nom = nom;
     }
 
-    public String getForme() {
-        return forme;
-    }
-
-    public void setForme(String forme) {
-        this.forme = forme;
-    }
-
     public String getDosage() {
         return dosage;
     }
 
     public void setDosage(String dosage) {
         this.dosage = dosage;
+    }
+
+    public FormeMedicament getForme() {
+        return forme;
+    }
+
+    public void setForme(FormeMedicament forme) {
+        this.forme = forme;
     }
 }

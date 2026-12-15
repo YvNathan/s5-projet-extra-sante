@@ -18,7 +18,7 @@
             sb.append("<option value=\"").append(m.getId()).append('"')
               .append(m.getId().equals(idMed) ? " selected" : "").append('>')
               .append(esc(m.getNom())).append(' ').append(esc(m.getDosage()))
-              .append(m.getForme() == null ? "" : " (" + esc(m.getForme()) + ")")
+              .append(m.getForme() == null ? "" : " (" + esc(m.getForme().getNom()) + ")")
               .append("</option>");
         }
         sb.append("</select></td>");
