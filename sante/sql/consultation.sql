@@ -44,12 +44,17 @@ CREATE TABLE consultation (
 
 CREATE INDEX idx_consultation_patient ON consultation (id_patient, date_consultation DESC, id DESC);
 
+CREATE TABLE forme_medicament(
+    id SERIAL PRIMARY KEY,
+    nom VARCHAR(100)
+);
+
 CREATE TABLE medicament (
     id SERIAL PRIMARY KEY,
     nom VARCHAR(150) NOT NULL,
-    forme VARCHAR(50),
+    id_forme INTEGER REFERENCES forme_medicament(id),
     dosage VARCHAR(50),
-    UNIQUE (nom, forme, dosage)
+    UNIQUE (nom, id_forme, dosage)
 );
 
 CREATE TABLE ordonnance (

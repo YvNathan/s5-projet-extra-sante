@@ -31,6 +31,7 @@ public class MedicamentController {
 
     private ModelAndView page(Medicament nouveau, String error, ApplicationContext ctx) throws Exception {
         ModelAndView mv = new ModelAndView("medicaments/list");
+        mv.addData("forme_medicaments", ctx.getBean(MedicamentService.class).findAllForme());
         mv.addData("medicaments", ctx.getBean(MedicamentService.class).findAll());
         mv.addData("nouveau", nouveau);
         mv.addData("error", error);
